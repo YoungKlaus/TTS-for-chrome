@@ -13,7 +13,7 @@ export function createError(error: TErrorDetails): TError {
 }
 
 export function isError(value: any): value is TError {
-  return value && value.error === true
+  return !!(value && value.error === true)
 }
 
 export function createGithubIssueFromError(error: TError) {
