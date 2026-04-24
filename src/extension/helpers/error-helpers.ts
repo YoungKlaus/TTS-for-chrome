@@ -12,8 +12,13 @@ export function createError(error: TErrorDetails): TError {
   return { error: true, ...error }
 }
 
-export function isError(value: any): value is TError {
-  return value && value.error === true
+export function isError(value: unknown): value is TError {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'error' in value &&
+    value.error === true
+  )
 }
 
 export function createGithubIssueFromError(error: TError) {
