@@ -91,7 +91,7 @@ export function Preferences() {
               label="Language"
               value={sync.language}
               onChange={(language) => {
-                if (languageOptions.find((l: any) => l.value === language)) {
+                if (languageOptions.some((l: any) => l.value === language)) {
                   setSync({ ...sync, language })
                 }
               }}
@@ -102,7 +102,7 @@ export function Preferences() {
               label="Voice"
               value={voice}
               onChange={(voice) => {
-                if (voiceOptions.find((v) => v.value === voice)) {
+                if (voiceOptions.some((v) => v.value === voice)) {
                   setSync({
                     ...sync,
                     voices: { ...sync.voices, [sync.language]: voice },
@@ -118,7 +118,7 @@ export function Preferences() {
               label="Audio profile"
               value={sync.audioProfile}
               onChange={(audioProfile) => {
-                if (audioProfiles.find((p) => p.value === audioProfile)) {
+                if (audioProfiles.some((p) => p.value === audioProfile)) {
                   setSync({ ...sync, audioProfile })
                 }
               }}
@@ -170,7 +170,7 @@ export function Preferences() {
             options={downloadAudioFormats}
             onChange={(downloadEncoding) => {
               if (
-                downloadAudioFormats.find((f) => f.value === downloadEncoding)
+                downloadAudioFormats.some((f) => f.value === downloadEncoding)
               ) {
                 setSync({ ...sync, downloadEncoding })
               }
@@ -182,7 +182,7 @@ export function Preferences() {
             options={readingAudioFormats}
             onChange={(readAloudEncoding) => {
               if (
-                readingAudioFormats.find((f) => f.value === readAloudEncoding)
+                readingAudioFormats.some((f) => f.value === readAloudEncoding)
               ) {
                 setSync({ ...sync, readAloudEncoding })
               }
